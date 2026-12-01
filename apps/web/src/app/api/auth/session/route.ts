@@ -3,11 +3,12 @@ import { resolveWorkspaceIdentity } from "@/lib/auth/workspace-identity";
 import { NextRequest, NextResponse } from "next/server";
 import { adminAuth } from "@/lib/firebase/admin";
 import { COOKIE_NAME, MAX_AGE_MS } from "@/lib/auth/session";
+import { isTrustedRequestOrigin } from "@/lib/auth/request-origin";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
-  if (request.headers.get("origin") !== request.nextUrl.origin) {
+  if (!isTrustedRequestOrigin(request)) {
     return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
   }
 

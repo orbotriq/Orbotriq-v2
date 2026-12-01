@@ -56,3 +56,8 @@ env:
     value: "disabled"
     availability:
       - RUNTIME
+
+  - variable: APP_ORIGIN
+    value: "https://orbotriq-v2-staging--orbotriq-v2-staging.asia-southeast1.hosted.app"
+    availability:
+      - RUNTIME

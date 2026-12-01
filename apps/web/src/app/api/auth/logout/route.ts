@@ -1,8 +1,9 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { isTrustedRequestOrigin } from "@/lib/auth/request-origin";
+import { NextRequest, NextResponse } from "next/server";
 import { COOKIE_NAME } from "@/lib/auth/session";
 
 export async function POST(request: NextRequest) {
-  if (request.headers.get("origin") !== request.nextUrl.origin) {
+  if (!isTrustedRequestOrigin(request)) {
     return NextResponse.json({ error: "Invalid origin" }, { status: 403 });
   }
 
